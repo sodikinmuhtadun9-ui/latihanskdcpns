@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi CAT CPNS - SKD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Utama -->
+        <header class="header">
+            <div class="logo-area">
+                <h1>Simulasi CAT CPNS</h1>
+                <span class="subtitle">Seleksi Kompetensi Dasar (SKD)</span>
+            </div>
+            <div id="timer-box" class="timer-box hidden">
+                <span>Sisa Waktu:</span>
+                <strong id="timer-display">100:00</strong>
+            </div>
+        </header>
+
+        <!-- Layar Awal / Menu Utama -->
+        <main id="start-screen" class="card start-screen">
+            <h2>Selamat Datang di Latihan SKD CPNS</h2>
+            <p>Waktu pengerjaan keseluruhan adalah <strong>100 menit</strong> untuk 3 kategori soal. Pastikan koneksi dan kesiapanmu sebelum memulai.</p>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>TWK</h3>
+                    <p>30 Soal</p>
+                    <small>Benar: 5 | Salah/Kosong: 0</small>
+                    <div class="max-score">Maks: 150</div>
+                </div>
+                <div class="info-box">
+                    <h3>TIU</h3>
+                    <p>35 Soal</p>
+                    <small>Benar: 5 | Salah/Kosong: 0</small>
+                    <div class="max-score">Maks: 175</div>
+                </div>
+                <div class="info-box">
+                    <h3>TKP</h3>
+                    <p>45 Soal</p>
+                    <small>Skala: 1 - 5 | Kosong: 0</small>
+                    <div class="max-score">Maks: 225</div>
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn btn-primary btn-large">Mulai Ujian Sekarang</button>
+        </main>
+
+        <!-- Layar Ujian -->
+        <main id="exam-screen" class="exam-layout hidden">
+            <!-- Navigasi Tab Kategori -->
+            <div class="category-tabs">
+                <button class="tab-btn active" data-cat="TWK">TWK <span id="prog-TWK" class="badge">0/30</span></button>
+                <button class="tab-btn" data-cat="TIU">TIU <span id="prog-TIU" class="badge">0/35</span></button>
+                <button class="tab-btn" data-cat="TKP">TKP <span id="prog-TKP" class="badge">0/45</span></button>
+            </div>
+
+            <div class="exam-content">
+                <!-- Area Soal -->
+                <section class="question-panel card">
+                    <div class="question-header">
+                        <span id="current-category-label" class="cat-label">TWK</span>
+                        <span id="question-number" class="q-num">Soal No. 1</span>
+                    </div>
+                    
+                    <p id="question-text" class="question-text">Memuat soal...</p>
+                    
+                    <div id="options-container" class="options-list">
+                        <!-- Pilihan A - E akan dirender lewat JS -->
+                    </div>
+
+                    <div class="question-actions">
+                        <button id="btn-prev" class="btn btn-secondary">&larr; Sebelumnya</button>
+                        <button id="btn-clear" class="btn btn-outline">Hapus Jawaban</button>
+                        <button id="btn-next" class="btn btn-primary">Selanjutnya &rarr;</button>
+                    </div>
+                </section>
+
+                <!-- Panel Nomor Soal -->
+                <aside class="nav-panel card">
+                    <h3>Navigasi Soal (<span id="nav-cat-title">TWK</span>)</h3>
+                    <div id="number-grid" class="number-grid">
+                        <!-- Tombol nomor dirender lewat JS -->
+                    </div>
+                    <div class="legend">
+                        <div><span class="dot answered"></span> Sudah Dijawab</div>
+                        <div><span class="dot unanswered"></span> Belum Dijawab</div>
+                    </div>
+                    <hr>
+                    <button id="btn-finish" class="btn btn-danger btn-block">Selesai & Lihat Nilai</button>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Layar Hasil / Skor Akhir -->
+        <main id="result-screen" class="card result-screen hidden">
+            <h2>Hasil Akhir Simulasi SKD CPNS</h2>
+            <p class="finish-time" id="finish-info"></p>
+
+            <div class="score-cards">
+                <div class="score-card">
+                    <h3>TWK</h3>
+                    <div class="score-val" id="score-twk">0</div>
+                    <small>Maksimal 150</small>
+                    <div class="score-detail" id="detail-twk">Benar: 0 | Salah/Kosong: 0</div>
+                </div>
+                <div class="score-card">
+                    <h3>TIU</h3>
+                    <div class="score-val" id="score-tiu">0</div>
+                    <small>Maksimal 175</small>
+                    <div class="score-detail" id="detail-tiu">Benar: 0 | Salah/Kosong: 0</div>
+                </div>
+                <div class="score-card">
+                    <h3>TKP</h3>
+                    <div class="score-val" id="score-tkp">0</div>
+                    <small>Maksimal 225</small>
+                    <div class="score-detail" id="detail-tkp">Dijawab: 0 | Kosong: 0</div>
+                </div>
+            </div>
+
+            <div class="total-score-box">
+                <span>Total Skor Keseluruhan</span>
+                <div class="total-val"><span id="score-total">0</span> <small>/ 550</small></div>
+            </div>
+
+            <button id="btn-restart" class="btn btn-primary btn-large">Ulangi Latihan</button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
